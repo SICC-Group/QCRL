@@ -60,6 +60,20 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
 
 ### 3. Configure Python Virtual Environment
 
+This project is configured on Ubuntu 20.04 with Python 3.10.20. 
+
+Install dependencies with pip using requirements.txt
+
+```text
+# Create and activate environment
+conda create -n ql python=3.10 -y
+conda activate ql
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+
 
 #### individual state | 全局状态
 `num_agent` * (2`pos` + 1`rotation`) + `num_target` * (2`pos`)
