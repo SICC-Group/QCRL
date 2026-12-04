@@ -1,6 +1,7 @@
 # QCRL
 QCRL forms a closed execution--learning loop. The variational quantum Actor--Critic provides nonlinear policy and value representations; the constraint manifold supplies immediate action-level correction; and constrained policy optimization progressively incorporates safety into the learned policy. In contrast to quantum RL methods that mainly improve representation or optimization, QCRL explicitly couples quantum policy learning with physical safety constraints at both execution and training time. We evaluate these complementary roles in Webots using obstacle-free and obstacle-present navigation scenarios, which respectively emphasize cooperative policy learning and safety-aware collision avoidance. This design allows the experiments to assess not only whether the quantum policy learns the cooperative task, but also whether the additional safety mechanisms preserve task performance while reducing unsafe interactions.
 
+
 ## Task Scenarios
 We used six e-puck robots to evaluate the QCRL method in a 2*2 Webots environment. We conducted training in both an obstacle-free scenario and a scenario with obstacles. The main focus was on collaborative learning without static obstacles, while in the scenario with obstacles, four obstacles were introduced to further assess safety and collision avoidance capabilities. Each method was trained for 500 rounds, with each round involving a maximum of 800 steps of interaction.
 
@@ -34,20 +35,19 @@ QCRL/
     └── worlds.wbt
 ```
 
-### Environment Setup
+## Environment Setup
 
-#### 1. Webots
+### 1. Webots
 
 The simulator is built on Webots 2023b. Grab the build compatible with your OS from the [official releases page](https://github.com/cyberbotics/webots/releases) and install it.
 
-#### 2. Anaconda / Miniconda
+### 2. Anaconda / Miniconda
 
 Use Anaconda or Miniconda to manage the Python environment. Install either one from the [Anaconda](https://www.anaconda.com/download) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html) official website.
 
 
 
-
-### Included Environments
+## Included Environments
 
 1. obstacle-free scenarios
 <img width="692" height="487" alt="image" src="https://github.com/user-attachments/assets/d461dd25-438e-43a6-b807-2922a7c61d60" />
