@@ -102,27 +102,21 @@ cd cooperative-navigation-rl/controllers/supervisor_controller_navigation
 python main.py
 ```
 
-#### individual state | 全局状态
+
+## Configuration information
+
+#### Global status information
+
 `num_agent` * (2`pos` + 1`rotation`) + `num_target` * (2`pos`)
 
 
-#### action | 动作
-每个智能体动作为二维连续向量：`[left_wheel_ratio, right_wheel_ratio]`。
+#### action 
+The action of each intelligent agent is a two-dimensional continuous vector：`[left_wheel_ratio, right_wheel_ratio]`。
 
-- 取值范围：`[-1, 1]`
-- 执行方式：左右轮速度分别为 `max_speed * left_wheel_ratio` 与 `max_speed * right_wheel_ratio`
-- 默认启用 **约束流形安全层**：先将动作映射为平面速度，再基于不等式约束 `g(q)<=0` 的 slack 等式化、雅可比与切空间投影进行纠偏，最终发送安全动作到轮子控制器。
+- Value range: `[-1, 1]`
+- Execution: the left and right wheel speeds are `max_speed * left_wheel_ratio` and `max_speed * right_wheel_ratio`, respectively.
+- The **constraint-manifold safety layer** is enabled by default: the action is first mapped to a planar velocity, and then corrected based on slack-based equality reformulation of the inequality constraint `g(q) <= 0`, its Jacobian, and tangent-space projection; the resulting safe action is finally sent to the wheel controller.
 
-#### constraint manifold safety | 约束流形安全层
-- 主要约束：边界安全距离、智能体间最小间距（用于降低碰撞）。
-- 离散时间纠偏：包含一步预测误差纠偏项，适配 Webots 离散步进。
-- 关键参数（`config.py`）：
-  - `--use_constraint_manifold`（默认启用）
-  - `--manifold_kc`
-  - `--manifold_heading_gain`
-  - `--manifold_safety_margin`
-  - `--manifold_wheel_radius`
-  - `--manifold_axle_length`
 
 #### Reward Structure
 - Distance reward, coefficient: -1
