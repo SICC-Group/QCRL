@@ -1,3 +1,9 @@
+# QCRL
+QCRL forms a closed execution--learning loop. The variational quantum Actor--Critic provides nonlinear policy and value representations; the constraint manifold supplies immediate action-level correction; and constrained policy optimization progressively incorporates safety into the learned policy. In contrast to quantum RL methods that mainly improve representation or optimization, QCRL explicitly couples quantum policy learning with physical safety constraints at both execution and training time. We evaluate these complementary roles in Webots using obstacle-free and obstacle-present navigation scenarios, which respectively emphasize cooperative policy learning and safety-aware collision avoidance. This design allows the experiments to assess not only whether the quantum policy learns the cooperative task, but also whether the additional safety mechanisms preserve task performance while reducing unsafe interactions.
+
+## Task Scenarios
+We used six e-puck robots to evaluate the QCRL method in a 2*2 Webots environment. We conducted training in both an obstacle-free scenario and a scenario with obstacles. The main focus was on collaborative learning without static obstacles, while in the scenario with obstacles, four obstacles were introduced to further assess safety and collision avoidance capabilities. Each method was trained for 500 rounds, with each round involving a maximum of 800 steps of interaction.
+
 ### Webots Worlds | webots世界
 运行`./worlds/generate_wbt.py`生成世界文件`generated_world.wbt`，注意修改`num_envs`和`num_agents`
 
