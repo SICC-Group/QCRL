@@ -118,22 +118,23 @@ The action of each intelligent agent is a two-dimensional continuous vector：`[
 - The **constraint-manifold safety layer** is enabled by default: the action is first mapped to a planar velocity, and then corrected based on slack-based equality reformulation of the inequality constraint `g(q) <= 0`, its Jacobian, and tangent-space projection; the resulting safe action is finally sent to the wheel controller.
 
 
-#### Reward Structure
-- Distance reward, coefficient: -1
+### Reward Structure
 
-    - Calculate the distance from each agent to the nearest target, and normalize it relative to the initial nearest distance into the range [0, 1]. The farther the distance, the larger the penalty (multiplied by -1).
+- Distance Reward
 
-    - If the current distance is smaller than the historical distance, give a +1 reward.
+    - Calculates the distance from each agent to the nearest target, normalized relative to the initial distance. Farther distances result in larger penalties. Provides a positive reward if the current distance is smaller than the historical distance.
 
-    - Alive-agent mask: compute the reward only for alive agents.
+- Alive-agent mask:
 
-- Collision penalty, coefficient: -10
+    - Rewards are computed only for alive agents.
 
-    - Determine whether the infrared sensor value is greater than the threshold; if so, record it as the presence of an obstacle.
+- Collision Penalty
 
-- Capture reward, coefficient: 50
+    - Applies a penalty when infrared sensor values exceed the threshold (indicating the presence of an obstacle).
 
-    - After capture, the agent dies.
+- Arrived rewards
+
+    - Reward for intelligent agents reaching the target
 
 
 ### Experimental results
