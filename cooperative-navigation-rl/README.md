@@ -35,17 +35,6 @@ QCRL/
     └── worlds.wbt
 ```
 
-## Environment Setup
-
-### 1. Webots
-
-The simulator is built on Webots 2023b. Grab the build compatible with your OS from the [official releases page](https://github.com/cyberbotics/webots/releases) and install it.
-
-### 2. Anaconda / Miniconda
-
-Use Anaconda or Miniconda to manage the Python environment. Install either one from the [Anaconda](https://www.anaconda.com/download) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html) official website.
-
-
 
 ## Included Environments
 
@@ -59,7 +48,17 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
 
 
 
+## Environment Setup
 
+### 1. Webots
+
+The simulator is built on Webots 2023b. Grab the build compatible with your OS from the [official releases page](https://github.com/cyberbotics/webots/releases) and install it.
+
+### 2. Anaconda / Miniconda
+
+Use Anaconda or Miniconda to manage the Python environment. Install either one from the [Anaconda](https://www.anaconda.com/download) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html) official website.
+
+### 3. Configure Python Virtual Environment
 
 
 #### individual state | 全局状态
@@ -84,7 +83,7 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
   - `--manifold_wheel_radius`
   - `--manifold_axle_length`
 
-#### reward | 奖励
+#### Reward Structure
 - 距离奖励，系数`-1`
     - 计算每个智能体到最近目标的距离，并相对于初始最近距离，归一化到`[0, 1]`之间，距离越远惩罚越大（-1倍）
     - 如果当前距离小于历史距离，给予`+1`奖励
