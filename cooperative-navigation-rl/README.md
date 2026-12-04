@@ -2,6 +2,36 @@
 运行`./worlds/generate_wbt.py`生成世界文件`generated_world.wbt`，注意修改`num_envs`和`num_agents`
 
 
+## 📁 Directory Structure
+
+```text
+QCRL/
+├── atacom/
+│   └── navigation_manifold.py
+├── config.py
+├── requirements.txt
+├── controllers/
+│   ├── epuck_controller/
+│   │   └── epuck_controller.py
+│   └── supervisor_controller_navigation/
+│       ├── AC/
+│       │   ├── __init__.py
+│       │   ├── model.py
+│       │   └── quantum_policy.py
+│       ├── base_runner.py
+│       ├── main.py
+│       ├── my_runner.py
+│       ├── supervisor_controller_navigation.py
+│       └── utilities.py
+└── worlds/
+    ├── E-puck.proto
+    ├── generated_world.wbt
+    ├── generate_wbt.py
+    └── worlds.wbt
+```
+
+
+
 ### RL info | 强化学习信息
 #### observation | 观测
 
