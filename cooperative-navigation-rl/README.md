@@ -84,14 +84,22 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
   - `--manifold_axle_length`
 
 #### Reward Structure
-- 距离奖励，系数`-1`
-    - 计算每个智能体到最近目标的距离，并相对于初始最近距离，归一化到`[0, 1]`之间，距离越远惩罚越大（-1倍）
-    - 如果当前距离小于历史距离，给予`+1`奖励
-    - 存活目标掩码，只对存活的智能体计算奖励
-- 碰撞惩罚，系数`-10`
-    - 判断红外传感器值是否大于阈值，大于则记为存在障碍物
-- 捕获奖励，系数`50`
-    - 捕获后，智能体死亡
+- Distance reward, coefficient: -1
+
+    - Calculate the distance from each agent to the nearest target, and normalize it relative to the initial nearest distance into the range [0, 1]. The farther the distance, the larger the penalty (multiplied by -1).
+
+    - If the current distance is smaller than the historical distance, give a +1 reward.
+
+    - Alive-agent mask: compute the reward only for alive agents.
+
+- Collision penalty, coefficient: -10
+
+    - Determine whether the infrared sensor value is greater than the threshold; if so, record it as the presence of an obstacle.
+
+- Capture reward, coefficient: 50
+
+    - After capture, the agent dies.
+
 
 ### Log info | 日志记录
 train: `reward`; eval: `num_collision` & `num_target`
