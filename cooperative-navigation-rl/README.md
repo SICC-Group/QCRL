@@ -101,5 +101,6 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
     - After capture, the agent dies.
 
 
-### Log info | 日志记录
-train: `reward`; eval: `num_collision` & `num_target`
+### Experimental results
+
+
