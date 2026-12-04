@@ -94,6 +94,13 @@ webots
 
 ### 3. Start training
 
+Please load the corresponding conda environment named "ql" first. Enter the corresponding execution directory and then start the training process.
+
+```text
+conda activate ql
+cd cooperative-navigation-rl/controllers/supervisor_controller_navigation
+python main.py
+```
 
 #### individual state | 全局状态
 `num_agent` * (2`pos` + 1`rotation`) + `num_target` * (2`pos`)
