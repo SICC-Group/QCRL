@@ -47,8 +47,20 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
 
 
 
-### RL info | 强化学习信息
-#### observation | 观测
+### Included Environments
+
+1. obstacle-free scenarios
+<img width="692" height="487" alt="image" src="https://github.com/user-attachments/assets/d461dd25-438e-43a6-b807-2922a7c61d60" />
+
+
+
+2. obstacle scenarios
+<img width="621" height="485" alt="image" src="https://github.com/user-attachments/assets/48daf3db-045c-44bc-9e12-bba32359635a" />
+
+
+
+
+
 
 #### individual state | 全局状态
 `num_agent` * (2`pos` + 1`rotation`) + `num_target` * (2`pos`)
