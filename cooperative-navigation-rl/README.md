@@ -4,8 +4,6 @@ QCRL forms a closed execution--learning loop. The variational quantum Actor--Cri
 ## Task Scenarios
 We used six e-puck robots to evaluate the QCRL method in a 2*2 Webots environment. We conducted training in both an obstacle-free scenario and a scenario with obstacles. The main focus was on collaborative learning without static obstacles, while in the scenario with obstacles, four obstacles were introduced to further assess safety and collision avoidance capabilities. Each method was trained for 500 rounds, with each round involving a maximum of 800 steps of interaction.
 
-### Webots Worlds | webots世界
-运行`./worlds/generate_wbt.py`生成世界文件`generated_world.wbt`，注意修改`num_envs`和`num_agents`
 
 
 ## 📁 Directory Structure
@@ -35,6 +33,17 @@ QCRL/
     ├── generate_wbt.py
     └── worlds.wbt
 ```
+
+### Environment Setup
+
+#### 1. Webots
+
+The simulator is built on Webots 2023b. Grab the build compatible with your OS from the [official releases page](https://github.com/cyberbotics/webots/releases) and install it.
+
+#### 2. Anaconda / Miniconda
+
+Use Anaconda or Miniconda to manage the Python environment. Install either one from the [Anaconda](https://www.anaconda.com/download) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html) official website.
+
 
 
 
