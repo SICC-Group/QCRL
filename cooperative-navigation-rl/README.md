@@ -60,19 +60,39 @@ Use Anaconda or Miniconda to manage the Python environment. Install either one f
 
 ### 3. Configure Python Virtual Environment
 
-This project is configured on Ubuntu 20.04 with Python 3.10.20. 
+This project is configured on Ubuntu 20.04 with Python 3.8.20. 
 
 Install dependencies with pip using requirements.txt
 
 ```text
 # Create and activate environment
-conda create -n ql python=3.10 -y
+conda create -n ql python=3.8.20 -y
 conda activate ql
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
+
+## Start
+
+### 1. Clone this Repository
+
+```text
+git clone https://github.com/SICC-Group/QCRL.git
+cd QCRL
+```
+
+### 2. Generate Simulation World Files
+
+The worlds/ directory already contains the pre-generated generated_world.wbt scene file. Please open Webots in the ql environment and then load the corresponding environment.
+
+```text
+conda activate ql
+webots
+```
+
+### 3. Start training
 
 
 #### individual state | 全局状态
